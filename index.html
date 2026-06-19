@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Minik Bir Süprizim Var :3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="heart-container"></div>
+
+    <main class="container">
+        
+        <section id="screen-1" class="screen active">
+            <div class="card glass text-center">
+                <div class="heart-pulse">❤️</div>
+                <h2>Bebeğim,Aşkım</h2>
+                <p class="desc">Senin İçin Minik Birşeyler Hazırladım Aşşağıdaki Butona Tıklarmısın???</p>
+                <button class="btn btn-primary" id="btn-start">Hediyemi Aç🎀</button>
+            </div>
+        </section>
+
+        <section id="screen-2" class="screen">
+            <div class="card glass text-center">
+                <h2>Benim Güzel Tabşanım💗</h2>
+                
+                <div class="rabbit-box">
+                    <img src="images/tavsanlar.jpg" alt="Sevimli Tavşanlar" class="rabbits-img">
+                </div>
+
+                <div class="note-box">
+                    <p>Bak Bu Tavşanlar Gibi Bol Bol Öpüyorum Her Daim Arkandayım Seni Sebiyorum Minik Tabşanım </p>
+                </div>
+
+                <button class="btn btn-primary" id="btn-continue">Bana Tıkla</button>
+            </div>
+        </section>
+
+        <section id="screen-3" class="screen">
+            <div class="card glass text-center">
+                <h2>En Sevdiğinizden Kraliçem💞</h2>
+                
+                <div class="flower-box" id="flower-box">
+                    <img src="images/lale.png" alt="Lale Buketi" class="tulips-img" id="tulips-img">
+                </div>
+
+                <div class="bouquet-helper-text">
+                    <span class="pulse-text">💐Laleye Tıkla Sevgilim💐</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-4" class="screen">
+            <div class="card glass text-center">
+                <h2>Senin İçin Çiçeğim...</h2>
+                
+                <div class="letter-box">
+                    <div class="letter-paper">
+                        <div class="letter-text">
+                            <h3>Bitanem Sevgilime,</h3>
+                            <p id="final-letter-text">Bu buketi senin için; sevgimi ve başarı dileklerimi iletmesi için hazırladım. Bugünkü sınavında başarılar diliyorum, aşkım benim. Sonuç ne olursa olsun seni çok seviyorum ve her şey çooook güzel olacak, bebeğim. Sana olan inancım ve güvenim sonsuz, bitanem.</p>
+                            <p>Sen benim biricik sevgilimsin ve benim için hep değerli olacaksın. Sınavının üstesinden geleceğini biliyorum; her koşulda seni destekliyor ve sana inanıyorum. Seni çok ama çok seviyorum, hatunum benim.</p>
+                            <div class="letter-signature">-Utku Sevgilerim ile</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary" id="btn-restart">Başa Dönmek İstersen Tıkla </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/model.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/controller.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+/* Premium Styling for Rabbit YKS Sürpriz Web App - Custom Pink Edition */
+
+:root {
+    --primary-color: #ef7a8b; 
+    --primary-hover: #e06576;
+    --secondary-color: #fad1d8;
+    --secondary-hover: #f5b7c2;
+    --text-color: #4a0e4e; 
+    --text-muted: #7d3c80;
+    --bg-gradient: linear-gradient(-45deg, #fff3f5 0%, #fad1d8 50%, #ffe4e8 100%);
+    --card-bg: rgba(255, 255, 255, 0.75);
+    --card-border: rgba(255, 255, 255, 0.85);
+    --font-sans: 'Outfit', sans-serif;
+    --font-handwriting: 'Caveat', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating Hearts Background (Pink & Purple) - Tam Düzgün Kalp Optimizasyonu */
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-color);
+    opacity: 0.45;
+    animation: floatUp 8s linear infinite;
+    will-change: transform, opacity; 
+    font-size: 35px; /* Kalp boyutu */
+    line-height: 1;
+}
+
+/* Kalp işareti */
+.floating-heart::before {
+    content: "♥"; 
+}
+
+.floating-heart.purple {
+    color: var(--secondary-color);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+    }
+    10% { opacity: 0.55; }
+    90% { opacity: 0.55; }
+    100% {
+        transform: translateY(-110vh) scale(1.1);
+        opacity: 0;
+    }
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.screen {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.screen.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 15px 35px rgba(239, 122, 139, 0.08);
+    width: 100%;
+    margin: 0 auto;
+    animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardEntrance {
+    from { opacity: 0; transform: scale(0.96) translateY(15px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.text-center { text-align: center; }
+
+h2 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    background: linear-gradient(135deg, #7d3c80 0%, #ef7a8b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2.2rem;
+    font-weight: 400;
+}
+
+.heart-pulse {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    animation: pulse 1.4s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); }
+    30% { transform: scale(1.15); }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(0.95); }
+}
+
+.btn {
+    width: 100%;
+    padding: 1.2rem;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 15px rgba(239, 122, 139, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #e06576 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(239, 122, 139, 0.3);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-color);
+    border: 1px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.03);
+}
+
+.note-box {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 1.8rem;
+    margin-bottom: 2.2rem;
+    border: 1.5px dashed rgba(239, 122, 139, 0.3);
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.01);
+}
+
+.note-box p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-color);
+    font-weight: 400;
+}
+
+.rabbit-box {
+    margin-bottom: 1.8rem;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(239, 122, 139, 0.1);
+    background: white;
+    border: 2px solid rgba(250, 209, 216, 0.5);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.rabbit-box:hover {
+    box-shadow: 0 15px 35px rgba(239, 122, 139, 0.2);
+    border-color: rgba(239, 122, 139, 0.3);
+}
+
+.rabbits-img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 24px;
+}
+
+.rabbits-img:hover {
+    transform: scale(1.05);
+}
+
+.flower-box {
+    margin-bottom: 1.8rem;
+    border-radius: 24px;
+    overflow: hidden;
+    background: transparent;
+    transition: transform 0.3s ease;
+}
+
+.tulips-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.rabbit-approach .tulips-img {
+    animation: rabbitHappy 0.6s ease 3 alternate;
+}
+
+@keyframes rabbitHappy {
+    0% { transform: scale(1.05) translateY(0); }
+    50% { transform: scale(1.08) translateY(-10px) rotate(2deg); }
+    100% { transform: scale(1.05) translateY(0) rotate(-2deg); }
+}
+
+.bouquet-helper-text {
+    margin-top: 1.2rem;
+    min-height: 35px;
+}
+
+.pulse-text {
+    animation: textPulse 1.5s infinite alternate;
+    color: #ef7a8b;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: inline-block;
+    background: rgba(250, 209, 216, 0.4);
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+}
+
+@keyframes textPulse {
+    0% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 5px rgba(239, 122, 139, 0.05); }
+    100% { transform: scale(1.08); opacity: 1; box-shadow: 0 0 15px rgba(239, 122, 139, 0.25); }
+}
+
+.letter-box {
+    perspective: 1000px;
+    margin-bottom: 2.2rem;
+    width: 100%;
+}
+
+.letter-paper {
+    background: #fffef9;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), inset 0 0 40px rgba(0,0,0,0.01);
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    text-align: left;
+    transform: rotateX(8deg);
+    transition: transform 0.5s ease;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.letter-paper:hover {
+    transform: rotateX(0deg);
+}
+
+.letter-text {
+    font-family: var(--font-handwriting);
+    color: var(--text-color);
+    line-height: 1.7;
+}
+
+.letter-text h3 {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    color: var(--primary-color);
+}
+
+.letter-text p {
+    font-size: 1.35rem;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+}
+
+.letter-signature {
+    text-align: right;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-top: 1.8rem;
+    color: var(--primary-color);
+}
+
+@media (max-width: 400px) {
+    .card { padding: 2rem 1.5rem; }
+    h2 { font-size: 1.6rem; }
+    .desc { font-size: 0.95rem; }
+    .letter-text h3 { font-size: 1.7rem; }
+    .letter-text p { font-size: 1.2rem; }
+}
