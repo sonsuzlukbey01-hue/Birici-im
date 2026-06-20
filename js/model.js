@@ -3,7 +3,7 @@ class SurpriseModel {
         this.currentScreen = 1;
         this.isBloomed = false;
         
-        this.finalLetterText = "Bu lale buketini sana sevgimi ve iyi dileklerimi iletmesi için gönderiyorum. Yarın sınava girerken sakın unutma: Sen çok değerlisin, çok akıllısın ve her şeyin en güzelini hak ediyorsun. Soruları tek tek çözerken arkanda sana inanan kocaman bir kalp olduğunu unutma. Uykunu güzelce al, sınav salonuna gülümseyerek gir. Sonuç ne olursa olsun benim biricik sevgilimsin. Seni çok ama çok seviyorum! 💕";
+        this.finalLetterText = "Bu buketi senin için sevgimi ve başarı dileklerimi göndermesi için hazırladım. Bugünkü sınavında başarılar diliyorum, aşkım benim. Sonuç ne olursa olsun seni çok seviyorum ve her şey çooook güzel olacak, bebeğim. Sana olan inancım ve güvenim sonsuz, bitanem. Sen benim biricik sevgilimsin ve benim için hep değerli olacaksın. Sınavının üstesinden geleceğini biliyorum; her koşulda seni destekliyor ve sana inanıyorum. Seni çok ama çok seviyorum, hatunum benim.";
         
         this.screenCallbacks = [];
         this.bloomCallbacks = [];
